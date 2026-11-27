@@ -93,6 +93,10 @@ TaskFlow/
 - Carrying unfinished tasks across days.
 - Productivity insights and statistics.
 
+## 📸 Preview
+
+![TaskFlow Preview](assets/taskflow-preview.jpeg)
+
 ## 👩‍💻 Author
 
 **Poorvika T**
