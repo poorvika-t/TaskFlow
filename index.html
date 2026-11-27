@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Adaptive Daily Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="logo" href="#">TaskFlow<span>.</span></a>
+        <span id="current-date"></span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="eyebrow">YOUR PERSONAL PLANNER</p>
+            <h1>Plan your day.<br><span>Stay in control.</span></h1>
+            <p class="subtitle">A flexible schedule that adapts when life happens.</p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / YOUR DAY</p>
+                    <h2>Daily availability</h2>
+                </div>
+            </div>
+
+            <form id="routine-form" class="form-grid">
+                <label>
+                    Start time
+                    <input type="time" id="day-start" value="06:00" required>
+                </label>
+
+                <label>
+                    End time
+                    <input type="time" id="day-end" value="22:00" required>
+                </label>
+
+                <button type="submit" class="primary-btn">Save routine</button>
+            </form>
+
+            <p id="routine-status" class="status-message"></p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / FIXED TIME</p>
+                    <h2>Commitments & breaks</h2>
+                    <p class="muted">These times will not be moved by TaskFlow.</p>
+                </div>
+            </div>
+
+            <form id="blocked-time-form" class="form-grid block-form">
+                <label>
+                    Name
+                    <input type="text" id="block-name" placeholder="College, lunch..." required>
+                </label>
+
+                <label>
+                    Type
+                    <select id="block-type">
+                        <option value="Commitment">Commitment</option>
+                        <option value="Break">Break</option>
+                    </select>
+                </label>
+
+                <label>
+                    Start
+                    <input type="time" id="block-start" required>
+                </label>
+
+                <label>
+                    End
+                    <input type="time" id="block-end" required>
+                </label>
+
+                <button type="submit" class="primary-btn">Add fixed time</button>
+            </form>
+
+            <div id="blocked-time-list" class="item-list"></div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / YOUR ACTIVITIES</p>
+                    <h2>Add your tasks</h2>
+                    <p class="muted">Enter what you need to do and how long it may take.</p>
+                </div>
+            </div>
+
+            <form id="task-form" class="form-grid">
+                <label>
+                    Task name
+                    <input type="text" id="task-name" placeholder="e.g. Study Korean" required>
+                </label>
+
+                <label>
+                    Duration (minutes)
+                    <input type="number" id="task-duration" min="1" placeholder="30" required>
+                </label>
+
+                <button type="submit" class="primary-btn">Add task</button>
+            </form>
+
+            <div class="voice-area">
+                <button type="button" id="voice-button" class="secondary-btn">
+                    <span aria-hidden="true">🎙</span> Add task by voice
+                </button>
+                <span id="voice-status" class="muted" aria-live="polite">
+                    You can also type your tasks.
+                </span>
+            </div>
+
+            <div class="section-heading task-heading">
+                <h3>Your tasks</h3>
+                <span id="task-count" class="muted">0 tasks · 0 completed</span>
+            </div>
+
+            <div id="task-list" class="item-list"></div>
+        </section>
+
+        <section class="panel schedule-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">04 / AUTOMATIC PLANNING</p>
+                    <h2>Your schedule</h2>
+                    <p class="muted">TaskFlow rearranges upcoming tasks when your day changes.</p>
+                </div>
+                <span class="live-label">● LIVE</span>
+            </div>
+
+            <div id="schedule-list" class="schedule-list">
+                Your schedule will appear here.
+            </div>
+        </section>
+
+        <footer>
+            <p>TaskFlow · Make time for what matters.</p>
+        </footer>
+
+    </main>
+
+    <script type="module" src="js/routine.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/scheduler.js"></script>
+
+</body>
+</html>
